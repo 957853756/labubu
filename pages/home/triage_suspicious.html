@@ -1,0 +1,25 @@
+<div class="page-header">
+    <button class="back-btn" data-back-to="home">← Back</button>
+</div>
+<h1 class="main-title">Describe the suspicious message</h1>
+<p class="subtitle">Please describe the suspicious message, call, or email you received. You can type or use your voice.</p>
+
+<textarea class="large-textarea" placeholder="e.g., 'I received a text from ATO saying I have a refund...'"></textarea>
+
+<div class="input-actions">
+    <button id="mic-btn" class="icon-btn">
+        <i class="fas fa-microphone"></i>
+    </button>
+    <button class="huge-button" data-next-step="home/verdict_false" style="width: auto; flex-grow: 1;">Check if it's True or False</button>
+</div>
+
+<!-- "Listening" popup -->
+<div id="listening-popup" class="popup-overlay hidden">
+    <div class="popup-content">
+        <div class="listening-animation">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <h2>Listening...</h2>
+        <button id="stop-listening-btn" class="secondary-btn">Done Speaking</button>
+    </div>
+</div>

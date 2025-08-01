@@ -1,0 +1,32 @@
+<!-- Step 4 / 4: Completion & Export -->
+
+<div class="progress-bar">
+    <div class="progress" style="width: 100%;"></div>
+    <span>Step 4 / 4: Complete!</span>
+</div>
+
+<div class="success-container">
+    <div class="success-icon">✅</div>
+    <h1 class="main-title">Complaint Letter Saved Successfully!</h1>
+    <p class="subtitle">You can now find it in "My Claims" to submit and track its progress.</p>
+
+    <!-- Export to PDF button with ID -->
+    <button id="export-pdf-btn" class="huge-button">
+        <i class="fas fa-file-pdf"></i> Export as PDF
+    </button>
+    
+    <!-- Button to go to "My Claims" -->
+    <button class="link-button" data-next-step="rights">
+        Go to "My Claims" to submit and track →
+    </button>
+</div>
+
+<!-- "Download Successful" popup (hidden by default), place at the very bottom of the page -->
+<div id="download-success-popup" class="popup-overlay hidden">
+    <div class="popup-content">
+        <div class="success-icon" style="font-size: 60px; margin-bottom: 10px;">🎉</div>
+        <h2>Download Successful!</h2>
+        <p>The complaint letter PDF has been saved to your device.</p>
+        <button id="close-success-popup" class="huge-button">OK</button>
+    </div>
+</div>

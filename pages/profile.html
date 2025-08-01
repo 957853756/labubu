@@ -1,0 +1,158 @@
+<!-- 在文件顶部添加样式，以确保页面外观符合您的新设计 -->
+<style>
+    /* 个人中心页面的全局样式 */
+    .profile-page-container {
+        padding: 20px 15px;
+        /* 使用图片中类似的米白色背景 */
+        background-color: #FEFDF6; 
+        font-family: sans-serif;
+        color: #00224D; /* 使用主要的深蓝色字体 */
+    }
+
+    /* 头部区域: 头像, 名字, ID */
+    .profile-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .profile-picture {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%; /* 圆形头像 */
+        /* 
+         * 更新: 使用了一个稳定的占位头像图片服务, 确保图片总是能显示出来.
+         * 'https://i.pravatar.cc/150' 会生成一个随机的头像.
+        */
+        background-image: url('https://i.pravatar.cc/150?u=walter'); 
+        background-size: cover;
+        background-position: center;
+        margin: 0 auto 15px auto;
+        border: 3px solid white;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .profile-name {
+        font-size: 28px;
+        font-weight: bold;
+        margin: 0;
+    }
+    .profile-id {
+        font-size: 16px;
+        color: #555;
+        margin-top: 5px;
+    }
+
+    /* 分区标题 (SERVICE, SETTING & SUPPORT) */
+    .section-heading {
+        font-size: 14px;
+        font-weight: bold;
+        color: #333;
+        margin: 30px 0 15px 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #E0E0E0;
+    }
+
+    /* 服务按钮网格布局 */
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* 两列布局 */
+        gap: 20px; /* 按钮之间的间距 */
+    }
+    .service-btn {
+        /* 按钮使用更浅的米黄色 */
+        background-color: #F8F7F0; 
+        border: 1px solid #E0DBCF;
+        border-radius: 20px; /* 圆角 */
+        aspect-ratio: 1 / 1; /* 保持按钮为正方形 */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        text-decoration: none; /* 去除链接下划线 */
+        color: #00224D;
+        box-sizing: border-box; /* 确保padding不会影响最终尺寸 */
+    }
+    /* 鼠标悬停时改变背景色，提供反馈 */
+    .service-btn:hover {
+        background-color: #e9e6da;
+    }
+    .service-btn i {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+    .service-btn span {
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+    }
+    /* 空白按钮的样式 */
+    .service-btn.empty {
+        background-color: transparent;
+        border: 2px dashed #E0DBCF;
+        cursor: default;
+    }
+    .service-btn.empty:hover {
+        background-color: transparent;
+    }
+
+
+    /* 设置与支持区域的按钮样式 */
+    .setting-btn {
+        display: block;
+        width: 100%;
+        background-color: #F8F7F0;
+        border: 1px solid #E0DBCF;
+        border-radius: 50px; /* 胶囊形状 */
+        padding: 15px;
+        text-align: center;
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 15px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        text-decoration: none;
+        color: #00224D;
+    }
+    .setting-btn:hover {
+        background-color: #e9e6da;
+    }
+    .logout-btn {
+        background-color: #f7f7f7;
+        /* 使用柔和的红色作为退出按钮的字体颜色 */
+        color: #d9534f; 
+        border: 1px solid #ddd;
+    }
+</style>
+
+<div class="profile-page-container">
+    <header class="profile-header">
+        <div class="profile-picture"></div>
+        <h1 class="profile-name">Walter!</h1>
+        <p class="profile-id">ID : 12345678</p>
+    </header>
+
+    <div class="section-heading">SERVICE</div>
+    <div class="service-grid">
+        <!-- 为了让按钮可点击, 使用了<a>标签并用onclick模拟跳转 -->
+        <a href="#" class="service-btn" onclick="alert('Navigating to My Complains...'); return false;">
+            <i class="fas fa-file-alt"></i>
+            <span>MY<br>COMPLAINS</span>
+        </a>
+        <a href="#" class="service-btn" onclick="alert('Navigating to My Family...'); return false;">
+            <i class="fas fa-users"></i>
+            <span>MY<br>FAMILY</span>
+        </a>
+        <a href="#" class="service-btn" onclick="alert('Navigating to My Collection...'); return false;">
+            <i class="fas fa-bookmark"></i>
+            <span>MY<br>COLLECTION</span>
+        </a>
+        <!-- 这是图片中那个空白的卡片 -->
+        <div class="service-btn empty"></div>
+    </div>
+
+    <div class="section-heading">SETTING & SUPPORT</div>
+    <a href="#" class="setting-btn" onclick="alert('Opening Appearance & Sound settings...'); return false;">Appearance & Sound</a>
+    
+    <a href="#" class="setting-btn logout-btn" onclick="alert('Logging out...'); return false;">Log Out</a>
+</div>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warm-Heart Guardian</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- 核心定位与按钮样式 (已修复) --- */
+        .app-container {
+            position: relative;
+        }
+
+        .sos-floating-btn {
+            position: absolute; bottom: 80px; right: 20px;
+            width: 60px; height: 60px; background-color: #e74c3c; color: white;
+            border-radius: 50%; border: 2px solid white; font-size: 20px;
+            font-weight: bold; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); cursor: pointer;
+            z-index: 999; transition: transform 0.2s ease;
+        }
+        .sos-floating-btn:hover { transform: scale(1.1); }
+
+        /* --- 新增: 顶部工具栏弹出菜单的样式 --- */
+        .toolbar-popup {
+            position: absolute;
+            top: 60px; /* 紧贴在工具栏下方 */
+            right: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none; /* 默认隐藏 */
+            border: 1px solid #eee;
+        }
+        .font-size-controls {
+            display: flex;
+            padding: 10px;
+            gap: 10px;
+        }
+        .font-size-controls button {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .font-size-controls button.active {
+            background-color: var(--trust-blue);
+            color: white;
+        }
+        .more-options-menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 5px 0;
+            width: 150px;
+        }
+        .more-options-menu li {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .more-options-menu li:hover {
+            background-color: #f5f5f5;
+        }
+        .more-options-menu li i {
+            margin-right: 10px;
+            color: #555;
+        }
+
+        /* --- 新增: “正在朗读”提示的样式 --- */
+        .toast-indicator {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            z-index: 1010;
+            display: none; /* 默认隐藏 */
+        }
+        
+        /* --- 其他弹窗和通话界面样式 (保持不变) --- */
+        .popup-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background-color:rgba(0,0,0,.6);display:none;justify-content:center;align-items:center;z-index:1001}.popup-content{background-color:#fff;padding:25px;border-radius:15px;text-align:center;width:85%;max-width:320px;box-shadow:0 5px 15px rgba(0,0,0,.3)}.popup-content h4{margin-top:0;font-size:18px;color:#333}.popup-content p{color:#666;margin-bottom:25px}.popup-buttons{display:flex;justify-content:space-between;gap:15px}.popup-buttons button{flex-grow:1;padding:12px;border-radius:8px;border:none;font-size:16px;font-weight:700;cursor:pointer}.popup-btn-cancel{background-color:#f0f0f0;color:#333}.popup-btn-confirm{background-color:#e74c3c;color:#fff}.voice-call-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background-color:#2c3e50;z-index:1002;color:#fff;padding:20px;box-sizing:border-box;display:none;flex-direction:column;justify-content:space-around;align-items:center}.call-info{text-align:center}.call-avatar{width:120px;height:120px;border-radius:50%;background-size:cover;margin-bottom:20px;border:4px solid rgba(255,255,255,.5);background-image:none;display:flex;align-items:center;justify-content:center;background-color:rgba(255,255,255,.1);font-size:60px}.call-name{font-size:28px;font-weight:700}.call-status{font-size:18px;color:#bdc3c7}.call-controls{display:flex;justify-content:center;gap:30px;width:100%}.control-btn{background-color:rgba(255,255,255,.2);border:none;color:#fff;width:70px;height:70px;border-radius:50%;font-size:28px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}.control-btn span{font-size:12px;margin-top:5px}.end-call-btn{background-color:#e74c3c}
+        /* --- 护眼模式样式 (保持不变) --- */
+        .app-container.eye-care-mode{background-color:#121212;color:#e0e0e0}.app-container.eye-care-mode .global-toolbar,.app-container.eye-care-mode .bottom-nav{background-color:#1e1e1e;border-top:1px solid #333}.app-container.eye-care-mode .nav-btn,.app-container.eye-care-mode .toolbar-btn{color:#b0b0b0}.app-container.eye-care-mode .nav-btn.active{color:#fff}.app-container.eye-care-mode .main-title,.app-container.eye-care-mode .subtitle,.app-container.eye-care-mode h3{color:#fff}.app-container.eye-care-mode .card,.app-container.eye-care-mode .huge-button,.app-container.eye-care-mode .topic-btn,.app-container.eye-care-mode .key-topic-grid button,.app-container.eye-care-mode .service-btn,.app-container.eye-care-mode .setting-btn,.app-container.eye-care-mode .official-support-btn,.app-container.eye-care-mode .toolbar-popup,.app-container.eye-care-mode .more-options-menu li{background-color:#1e1e1e;color:#e0e0e0;border:1px solid #333}.app-container.eye-care-mode .more-options-menu li:hover{background-color:#333}.app-container.eye-care-mode .search-bar input{background-color:#2c2c2c;color:#e0e0e0;border-color:#444}.app-container.eye-care-mode .slicer-btn{background-color:#2c2c2c;color:#b0b0b0}.app-container.eye-care-mode .slicer-btn.active{background-color:#fefdf6;color:#121212}.app-container.eye-care-mode .profile-page-container,.app-container.eye-care-mode .service-btn,.app-container.eye-care-mode .setting-btn{background-color:#1e1e1e;color:#e0e0e0;border-color:#333}.app-container.eye-care-mode .section-heading{color:#fff;border-bottom-color:#444}
+    </style>
+</head>
+<body>
+
+    <!-- App容器 -->
+    <div class="app-container">
+
+        <!-- 顶部全局工具栏 (按钮已添加ID) -->
+        <header class="global-toolbar">
+            <button id="eye-care-toggle" class="toolbar-btn"><i class="fas fa-moon"></i></button>
+            <button id="font-size-btn" class="toolbar-btn">Aa</button>
+            <button id="read-aloud-btn" class="toolbar-btn"><i class="fas fa-volume-up"></i></button>
+            <button id="more-options-btn" class="toolbar-btn"><i class="fas fa-ellipsis-h"></i></button>
+        </header>
+
+        <!-- 主内容区 -->
+        <main id="main-content"></main>
+
+        <!-- 全局SOS悬浮按钮 -->
+        <button class="sos-floating-btn" onclick="document.getElementById('sos-confirm-popup').style.display = 'flex';" aria-label="Emergency SOS">SOS</button>
+
+        <!-- 新增: 顶部工具栏的弹出菜单们 (HTML) -->
+        <div id="font-size-popup" class="toolbar-popup">
+            <div class="font-size-controls">
+                <button data-size="small">S</button>
+                <button data-size="medium" class="active">M</button>
+                <button data-size="large">L</button>
+            </div>
+        </div>
+        <div id="more-options-popup" class="toolbar-popup">
+            <div class="more-options-menu">
+                <ul>
+                    <li onclick="alert('Opening Settings...')"><i class="fas fa-cog"></i> Settings</li>
+                    <li onclick="alert('Sharing content...')"><i class="fas fa-share-alt"></i> Share</li>
+                </ul>
+            </div>
+        </div>
+        <div id="read-aloud-indicator" class="toast-indicator">
+            <p>Reading page aloud...</p>
+        </div>
+
+
+        <!-- 底部标签栏导航 -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-page="home"><i class="fas fa-shield-alt"></i><span>Protection</span></button>
+            <button class="nav-btn" data-page="rights"><i class="fas fa-file-alt"></i><span>Rights Support</span></button>
+            <button class="nav-btn" data-page="help"><i class="fas fa-headset"></i><span>Live Help</span></button>
+            <button class="nav-btn" data-page="community"><i class="fas fa-users"></i><span>News & Community</span></button>
+            <button class="nav-btn" data-page="profile"><i class="fas fa-user-circle"></i><span>Profile</span></button>
+        </nav>
+
+        <!-- SOS 流程的HTML (保持不变) -->
+        <div id="sos-confirm-popup" class="popup-overlay"><div class="popup-content"><h4>Confirm Emergency Call?</h4><p>This will contact emergency services.</p><div class="popup-buttons"><button class="popup-btn-cancel" onclick="this.closest('.popup-overlay').style.display = 'none';">Cancel</button><button class="popup-btn-confirm" onclick="this.closest('.popup-overlay').style.display = 'none'; document.getElementById('sos-call-screen').style.display = 'flex';">Confirm</button></div></div></div>
+        <div id="sos-call-screen" class="voice-call-overlay"><div class="call-info"><div class="call-avatar"><i class="fas fa-bell"></i></div><h2 class="call-name">Emergency Call (SOS)</h2><p class="call-status">Connecting...</p></div><div class="call-controls"><button class="control-btn" onclick="alert('Muted')"><i class="fas fa-microphone-slash"></i><span>Mute</span></button><button class="control-btn end-call-btn" onclick="this.closest('.voice-call-overlay').style.display = 'none';"><i class="fas fa-phone-slash"></i><span>End</span></button><button class="control-btn" onclick="alert('Speaker On')"><i class="fas fa-volume-up"></i><span>Speaker</span></button></div></div>
+
+    </div>
+
+    <!-- 引入主JavaScript文件 -->
+    <script src="js/app.js"></script>
+
+    <!-- 全局交互功能的脚本 -->
+    <script>
+        // 护眼模式
+        const eyeCareToggleBtn = document.getElementById('eye-care-toggle');
+        const appContainer = document.querySelector('.app-container');
+        const moonIcon = eyeCareToggleBtn.querySelector('i');
+        eyeCareToggleBtn.addEventListener('click', () => {
+            appContainer.classList.toggle('eye-care-mode');
+            if (appContainer.classList.contains('eye-care-mode')) {
+                moonIcon.classList.remove('fa-moon');
+                moonIcon.classList.add('fa-sun');
+            } else {
+                moonIcon.classList.remove('fa-sun');
+                moonIcon.classList.add('fa-moon');
+            }
+        });
+
+        // --- 新增: 顶部工具栏按钮的交互逻辑 ---
+        const fontSizeBtn = document.getElementById('font-size-btn');
+        const readAloudBtn = document.getElementById('read-aloud-btn');
+        const moreOptionsBtn = document.getElementById('more-options-btn');
+        
+        const fontSizePopup = document.getElementById('font-size-popup');
+        const readAloudIndicator = document.getElementById('read-aloud-indicator');
+        const moreOptionsPopup = document.getElementById('more-options-popup');
+        const mainContent = document.getElementById('main-content');
+
+        // 一个关闭所有弹窗的函数，防止它们重叠
+        function closeAllPopups() {
+            fontSizePopup.style.display = 'none';
+            moreOptionsPopup.style.display = 'none';
+        }
+
+        // 字体大小按钮逻辑
+        fontSizeBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // 防止事件冒泡到window
+            const isHidden = fontSizePopup.style.display === 'none' || !fontSizePopup.style.display;
+            closeAllPopups();
+            if (isHidden) {
+                fontSizePopup.style.display = 'block';
+            }
+        });
+
+        document.querySelectorAll('.font-size-controls button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                // 更新按钮激活状态
+                document.querySelectorAll('.font-size-controls button').forEach(btn => btn.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+                
+                // 改变字体大小
+                const size = e.currentTarget.dataset.size;
+                if (size === 'small') mainContent.style.fontSize = '0.9rem';
+                else if (size === 'large') mainContent.style.fontSize = '1.15rem';
+                else mainContent.style.fontSize = '1rem'; // Default medium
+            });
+        });
+
+        // 朗读按钮逻辑
+        readAloudBtn.addEventListener('click', () => {
+            closeAllPopups();
+            readAloudIndicator.style.display = 'block';
+            setTimeout(() => {
+                readAloudIndicator.style.display = 'none';
+            }, 2000); // 2秒后自动消失
+        });
+
+        // 更多选项按钮逻辑
+        moreOptionsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = moreOptionsPopup.style.display === 'none' || !moreOptionsPopup.style.display;
+            closeAllPopups();
+            if (isHidden) {
+                moreOptionsPopup.style.display = 'block';
+            }
+        });
+        
+        // 点击页面任何其他地方，关闭弹窗
+        window.addEventListener('click', () => {
+            closeAllPopups();
+        });
+
+        
+    </script>
+</body>
+</html>

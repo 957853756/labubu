@@ -1,0 +1,36 @@
+<!-- Step 2 / 4: Problem Description -->
+
+<div class="progress-bar">
+    <div class="progress" style="width: 50%;"></div>
+    <span>Step 2 / 4</span>
+</div>
+
+<h1 class="main-title">Please describe your issue in detail</h1>
+<p class="subtitle">Don't worry, you can tell us what happened in a few sentences, just like chatting.</p>
+
+<!-- Large text input area -->
+<textarea class="large-textarea" placeholder="Please type here, or tap the microphone below to start speaking..."></textarea>
+
+<!-- Bottom action buttons -->
+<div class="input-actions">
+    <!-- Microphone button with ID -->
+    <button id="mic-btn" class="icon-btn">
+        <i class="fas fa-microphone"></i>
+    </button>
+    <!-- Next Step button -->
+    <button class="huge-button" data-next-step="rights/workflow_step3" style="width: auto; flex-grow: 1;">Next Step</button>
+</div>
+
+<!-- "Listening" popup (hidden by default), place at the very bottom of the page -->
+<div id="listening-popup" class="popup-overlay hidden">
+    <div class="popup-content">
+        <div class="listening-animation">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+        <h2>Listening...</h2>
+        <p>Please state your problem</p>
+        <button id="stop-listening-btn" class="secondary-btn">Done Speaking</button>
+    </div>
+</div>

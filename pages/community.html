@@ -1,0 +1,107 @@
+<!-- 添加一个内部样式块来美化作为图片替代的图标 -->
+<style>
+    /* 
+     * 这个样式是专门为图标设计的，让它看起来像一个图片缩略图.
+     * 它会创建一个灰色背景的方框，并让图标在中间垂直和水平居中.
+     */
+    .card-icon-placeholder {
+        width: 100px;  /* 定义一个固定宽度 */
+        height: 80px;   /* 定义一个固定高度 */
+        flex-shrink: 0; /* 防止在flex布局中被压缩 */
+        margin-right: 15px; /* 和右边的文字保持距离 */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f0f2f5; /* 一个柔和的灰色背景 */
+        border-radius: 8px; /* 圆角，让它看起来更像卡片元素 */
+        color: #888; /* 图标的颜色 */
+        font-size: 36px; /* 图标的大小 */
+    }
+</style>
+
+<h1 class="main-title">News & Community</h1>
+
+<!-- 视频大卡 (占位内容) -->
+<div class="card video-feature-card" data-article-id="video-001">
+    <!-- 这里也用图标替代了图片 -->
+    <div class="card-icon-placeholder" style="width: 100%; height: 150px; font-size: 60px;">
+        <i class="fas fa-play-circle"></i>
+    </div>
+    <div class="card-text-content">
+      <h3>Video: Key Steps to Secure Your Online Accounts</h3>
+      <p>Watch this short video to enhance your security.</p>
+    </div>
+</div>
+
+<!-- 搜索栏 (占位内容) -->
+<div class="search-bar">
+    <input type="text" placeholder="Search for articles, news...">
+    <button aria-label="Start voice search"><i class="fas fa-microphone"></i></button>
+</div>
+
+<!-- 切片筛选栏 -->
+<div class="slicer-container">
+    <div class="slicer-scroll">
+        <button class="slicer-btn active" data-category="all">All</button>
+        <button class="slicer-btn" data-category="sms">Phone & SMS</button>
+        <button class="slicer-btn" data-category="shopping">Shopping Disputes</button>
+        <button class="slicer-btn" data-category="billing">Billing Issues</button>
+        <!-- ... 更多分类 ... -->
+    </div>
+</div>
+
+<!-- 单列内容卡列表 -->
+<div id="content-list" class="content-list">
+
+    <!-- 卡片 1 (账单与购物) - 原来的图片被下面的图标替代 -->
+    <div class="card content-card" data-article-id="article-001" data-categories="billing shopping">
+        <!-- 图标替代区 -->
+        <div class="card-icon-placeholder">
+            <i class="fas fa-file-invoice-dollar"></i>
+        </div>
+        <div class="card-text-content">
+            <h3>How to Identify and Handle Unauthorized Automatic Payments?</h3>
+            <p>Sometimes you might find an unexpected charge on your bank card...</p>
+        </div>
+        <button class="bookmark-btn" data-bookmark-id="article-001"><i class="far fa-bookmark"></i></button>
+    </div>
+
+    <!-- 卡片 2 (购物) - 原来的图片被下面的图标替代 -->
+    <div class="card content-card" data-article-id="article-002" data-categories="shopping">
+        <!-- 图标替代区 -->
+        <div class="card-icon-placeholder">
+            <i class="fas fa-box-open"></i>
+        </div>
+        <div class="card-text-content">
+            <h3>Online purchase not as described? Learn how to get a refund in three easy steps.</h3>
+            <p>Under Australian Consumer Law, goods you purchase must match their description...</p>
+        </div>
+        <button class="bookmark-btn" data-bookmark-id="article-002"><i class="far fa-bookmark"></i></button>
+    </div>
+
+     <!-- 卡片 3 (电话短信) - 原来的图片被下面的图标替代 -->
+    <div class="card content-card" data-article-id="article-003" data-categories="sms">
+        <!-- 图标替代区 -->
+        <div class="card-icon-placeholder">
+            <i class="fas fa-comment-slash"></i>
+        </div>
+        <div class="card-text-content">
+            <h3>Warning! Package delivery SMS pretending to be from Australia Post is a scam.</h3>
+            <p>Many users have recently received such messages. Do not click the links...</p>
+        </div>
+        <button class="bookmark-btn" data-bookmark-id="article-003"><i class="far fa-bookmark"></i></button>
+    </div>
+</div>
+
+<!-- 搜索语音弹窗 (和之前的聆听弹窗共用一个样式) -->
+<div id="search-listening-popup" class="popup-overlay hidden">
+    <div class="popup-content">
+        <div class="listening-animation">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+        <h2>Please say what you want to search for</h2>
+        <button id="stop-search-listening-btn" class="secondary-btn">Done Speaking</button>
+    </div>
+</div>

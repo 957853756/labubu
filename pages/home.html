@@ -1,0 +1,42 @@
+<h1 class="main-title">Hello, Walter!</h1>
+<p class="subtitle">🛡️ Your device is fully protected</p>
+
+<!-- 【修改点】加上ID -->
+<div id="having-trouble-btn" class="home-central-button">
+    <h2>Having trouble?</h2>
+    <div class="icons">
+        <i class="fas fa-microphone"></i>
+        <i class="fas fa-keyboard"></i>
+        <i class="fas fa-camera"></i>
+    </div>
+</div>
+
+<h3 style="font-size: 22px; margin-bottom: 15px;">Quick Topic Access</h3>
+<div class="key-topic-grid">
+    <!-- 【修改点】加上ID和data-next-step属性 -->
+    <button id="topic-suspicious" class="topic-btn"><i class="fas fa-question-circle"></i>Suspicious Messages</button>
+    <button class="topic-btn" data-next-step="home/coming_soon"><i class="fas fa-box-open"></i>Shopping Disputes</button>
+    <button class="topic-btn" data-next-step="home/coming_soon"><i class="fas fa-file-invoice-dollar"></i>Billing Issues</button>
+    <button class="topic-btn" data-next-step="home/coming_soon"><i class="fas fa-angry"></i>Service Complaints</button>
+</div>
+
+<h3 style="font-size: 22px; margin-bottom: 15px;">Today's Security Alert</h3>
+<div class="card security-tip-card">
+    <i class="fas fa-exclamation-triangle"></i>
+    <p><b>Beware!</b> SMS frauds pretending to be from the post office.</p>
+</div>
+
+<!-- 【新增】模式选择弹窗 -->
+<div id="mode-select-popup" class="popup-overlay hidden">
+    <div class="popup-content" style="padding: 20px;">
+        <div class="popup-header">
+            <h3>Select Help Method</h3>
+            <button id="close-mode-popup" class="close-btn-popup">×</button>
+        </div>
+        <div class="mode-options">
+            <button class="mode-option-btn"><i class="fas fa-microphone"></i> Voice Analysis</button>
+            <button class="mode-option-btn"><i class="fas fa-keyboard"></i> Text Analysis</button>
+            <button class="mode-option-btn"><i class="fas fa-camera"></i> Photo Analysis</button>
+        </div>
+    </div>
+</div>
